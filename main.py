@@ -17,8 +17,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
+@app.get("/")
+def health_check():
+    return {"status": "ok"}
 app.include_router(auth_router.router, prefix="/api/auth", tags=["auth"])
 app.include_router(cardlink_create_router.router, prefix="/api/cardlink",tags=["cardlink"])
 app.include_router(qrcode_router.router, prefix="/api/qrcode",tags=["qrcode"])
